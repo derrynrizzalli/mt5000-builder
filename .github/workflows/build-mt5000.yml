@@ -1,13 +1,15 @@
 name: Build OpenWrt for GL.iNet GL-MT5000 (Brume 3)
 
 # Builds firmware from dmsza/openwrt, pinned at
-# 0429918e4a7b33506604b581d9db6c5740c841e0 (openwrt-main-mt5000, 2026-11-08).
-# That tree is OpenWrt main (kernel 6.18.60) plus GL-MT5000 support from
+# 717ee1b936d709ca22f464b519db8ffc834885c6 (openwrt-main-mt5000,
+# 2026-12-17T23:51:22Z, 2026-12-18 AEDT).
+# That tree is OpenWrt main (kernel 6.18.68) plus GL-MT5000 support from
 # https://github.com/openwrt/openwrt/pull/24237 (RTL8366UB DSA switch),
 # including 1713e8be63b628fe2f1d336f4fb3a8aa152875af.
 # Pinned by full SHA so a later force-push cannot change what this workflow
-# compiles. The commit is still only on dmsza/openwrt; a derrynrizzalli/openwrt
-# branch and tag named mt5000-base-0429918 still need to be pushed.
+# compiles. The commit is still only on dmsza/openwrt; derrynrizzalli/openwrt
+# does not exist. A branch and tag named mt5000-base-717ee1b still need to
+# be pushed if a fork is created.
 # Run it manually from the Actions tab -> "Run workflow".
 
 on:
@@ -42,9 +44,9 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: dmsza/openwrt
-          # openwrt-main-mt5000 @ 2026-11-08, kernel 6.18.60
+          # openwrt-main-mt5000 @ 2026-12-17T23:51:22Z (2026-12-18 AEDT), kernel 6.18.68
           # mediatek: filogic: add GL.iNet GL-MT5000 (1713e8be)
-          ref: 0429918e4a7b33506604b581d9db6c5740c841e0
+          ref: 717ee1b936d709ca22f464b519db8ffc834885c6
 
       - name: Confirm SuperSpeed USB is wired in this tree
         # The February nathanli fork left the xHCI phys list on the USB2 PHY
@@ -59,7 +61,7 @@ jobs:
           grep -A25 'ssusb: usb@11200000' "$dtsi" | grep -q 'tphyu3port0 PHY_TYPE_USB3'
           grep -q '&ssusb' "$dts"
           grep -q '&tphyu3port0' "$dts"
-          echo "USB3 PHY already wired in 0429918e4a7b33506604b581d9db6c5740c841e0"
+          echo "USB3 PHY already wired in 717ee1b936d709ca22f464b519db8ffc834885c6"
 
       - name: Update and install package feeds
         run: |
@@ -383,10 +385,10 @@ jobs:
         uses: actions/cache@v4
         with:
           path: dl
-          key: mt5000-dl-main-0429918-${{ hashFiles('.config') }}
+          key: mt5000-dl-main-717ee1b-${{ hashFiles('.config') }}
           restore-keys: |
+            mt5000-dl-main-717ee1b-
             mt5000-dl-main-0429918-
-            mt5000-dl-main-102a02f-
 
       - name: Download source packages
         run: make download -j$(nproc) || make download -j1

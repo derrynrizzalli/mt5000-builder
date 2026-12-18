@@ -2,15 +2,16 @@
 
 Custom OpenWrt firmware build for the GL.iNet GL-MT5000 (Brume 3), built via
 GitHub Actions from [dmsza/openwrt](https://github.com/dmsza/openwrt) branch
-`openwrt-main-mt5000`, pinned at `0429918e4a7b` (2026-11-08, kernel 6.18.60).
+`openwrt-main-mt5000`, pinned at `717ee1b936d7` (2026-12-18 AEDT, kernel 6.18.68).
 
 That tree is current OpenWrt main plus GL-MT5000 support from
 [openwrt/openwrt#24237](https://github.com/openwrt/openwrt/pull/24237),
 including the RTL8366UB DSA switch (`1713e8be`). It replaces the February 2026
 `nathanli1211/openwrt_mt5000` fork this workflow used to compile. The workflow
-still checks that commit out from `dmsza/openwrt` by full SHA. A
-`derrynrizzalli/openwrt` branch and tag `mt5000-base-0429918` at the same
-commit still need to be pushed, so a later force-push cannot orphan the pin.
+still checks that commit out from `dmsza/openwrt` by full SHA.
+`derrynrizzalli/openwrt` does not exist. A branch and tag
+`mt5000-base-717ee1b` at the same commit still need to be pushed if a fork
+is created, so a later force-push cannot orphan the pin.
 
 Run the build manually from the Actions tab -> "Build OpenWrt for GL.iNet
 GL-MT5000 (Brume 3)" -> Run workflow.

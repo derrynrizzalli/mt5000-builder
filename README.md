@@ -22,6 +22,14 @@ GL-MT5000 (Brume 3)" -> Run workflow.
   reboots/power loss), Prometheus node exporter + unbound stats exporter,
   vnstat2, full firewall/NAT stack including `kmod-nft-bridge` (NAT66 on
   the LAN bridge), cron.
+- **MultiWAN (`mwan3`, `luci-app-mwan3`)**: failover and load balancing
+  across WAN interfaces. mwan3's `iptables` / `ip6tables` / `ip`
+  dependencies resolve to `iptables-nft`, `ip6tables-nft`, and `ip-full`
+  (with `ipset`, `iptables-mod-conntrack-extra`, and
+  `iptables-mod-ipopt`). That is the nft compat layer `firewall4` uses.
+  The build forces `iptables-zz-legacy`, `ip6tables-zz-legacy`,
+  `xtables-legacy`, and `ip-tiny` off. `kmod-nft-bridge` stays in the
+  image for NAT66 on the LAN bridge.
 - **Network boot (PXE) support**: dnsmasq-full (DHCP + TFTP server), USB3/
   USB-storage drivers, ext4/vfat/exFAT filesystem support + mkfs/fsck tools,
   and an NFS server (for diskless-client root filesystems). TFTP is enabled

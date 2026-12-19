@@ -280,6 +280,21 @@ jobs:
           CONFIG_PACKAGE_iptables-mod-conntrack-extra=y
           CONFIG_PACKAGE_iptables-mod-ipopt=y
           CONFIG_PACKAGE_iptables-mod-nat-extra=y
+
+          # --- MultiWAN (mwan3) ----------------------------------------
+          # mwan3 depends on the virtual packages iptables, ip6tables, and
+          # ip. iptables-nft / ip6tables-nft are DEFAULT_VARIANT in this
+          # tree and are selected above; ip-full is selected at the top.
+          # The legacy providers conflict with those defaults, so pin them
+          # off. firewall4 stays the nftables firewall. kmod-nft-bridge
+          # stays selected for NAT66 on br-lan.
+          CONFIG_PACKAGE_firewall4=y
+          CONFIG_PACKAGE_iptables-zz-legacy=n
+          CONFIG_PACKAGE_ip6tables-zz-legacy=n
+          CONFIG_PACKAGE_xtables-legacy=n
+          CONFIG_PACKAGE_ip-tiny=n
+          CONFIG_PACKAGE_mwan3=y
+          CONFIG_PACKAGE_luci-app-mwan3=y
           CONFIG_PACKAGE_wget-ssl=y
           CONFIG_PACKAGE_prometheus-node-exporter-lua=y
           # vnstat was renamed to vnstat2 on current OpenWrt main
@@ -359,6 +374,12 @@ jobs:
             CONFIG_PACKAGE_unbound-control=y \
             CONFIG_PACKAGE_luci-app-unbound=y \
             CONFIG_PACKAGE_kmod-nft-bridge=y \
+            CONFIG_PACKAGE_firewall4=y \
+            CONFIG_PACKAGE_iptables-nft=y \
+            CONFIG_PACKAGE_ip6tables-nft=y \
+            CONFIG_PACKAGE_ip-full=y \
+            CONFIG_PACKAGE_mwan3=y \
+            CONFIG_PACKAGE_luci-app-mwan3=y \
             CONFIG_PACKAGE_prometheus-node-exporter-lua=y \
             CONFIG_PACKAGE_vnstat2=y \
             CONFIG_PACKAGE_vnstati2=y \
@@ -380,9 +401,23 @@ jobs:
               missing=1
             fi
           done
+          # mwan3's virtual iptables/ip deps must stay on the nft variants
+          # and ip-full. These providers conflict with the legacy ones, so
+          # a "=y" here means defconfig picked the fw4-incompatible stack.
+          for sym in \
+            CONFIG_PACKAGE_iptables-zz-legacy=y \
+            CONFIG_PACKAGE_ip6tables-zz-legacy=y \
+            CONFIG_PACKAGE_xtables-legacy=y \
+            CONFIG_PACKAGE_ip-tiny=y
+          do
+            if grep -q "^${sym}$" .config; then
+              echo "legacy package selected: $sym"
+              missing=1
+            fi
+          done
           if [ "$missing" -ne 0 ]; then
-            echo "--- vnstat/samba/unbound/prometheus/nft/usb lines ---"
-            grep -E 'vnstat|samba|unbound|prometheus|dnsmasq|nft-bridge|ipheth|usbmuxd|imobile|cdc-ether|rndis|cdc-ncm|ALL_KMODS' .config || true
+            echo "--- vnstat/samba/unbound/prometheus/nft/mwan3/usb lines ---"
+            grep -E 'vnstat|samba|unbound|prometheus|dnsmasq|nft-bridge|firewall4|iptables|ip6tables|xtables-legacy|ip-tiny|ip-full|mwan3|ipheth|usbmuxd|imobile|cdc-ether|rndis|cdc-ncm|ALL_KMODS' .config || true
             exit 1
           fi
 

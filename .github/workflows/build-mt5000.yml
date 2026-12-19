@@ -265,6 +265,10 @@ jobs:
           CONFIG_PACKAGE_luci-app-unbound=y
           CONFIG_PACKAGE_kmod-nft-nat=y
           CONFIG_PACKAGE_kmod-nft-compat=y
+          # nftables bridge family. NAT66 on br-lan needs this module in the
+          # image; otherwise a sysupgrade drops it and it has to be installed
+          # again by hand.
+          CONFIG_PACKAGE_kmod-nft-bridge=y
           CONFIG_PACKAGE_kmod-ip6tables=y
           CONFIG_PACKAGE_kmod-ipt-core=y
           CONFIG_PACKAGE_kmod-ipt-ipset=y
@@ -354,6 +358,7 @@ jobs:
             CONFIG_PACKAGE_unbound-daemon=y \
             CONFIG_PACKAGE_unbound-control=y \
             CONFIG_PACKAGE_luci-app-unbound=y \
+            CONFIG_PACKAGE_kmod-nft-bridge=y \
             CONFIG_PACKAGE_prometheus-node-exporter-lua=y \
             CONFIG_PACKAGE_vnstat2=y \
             CONFIG_PACKAGE_vnstati2=y \
@@ -376,8 +381,8 @@ jobs:
             fi
           done
           if [ "$missing" -ne 0 ]; then
-            echo "--- vnstat/samba/unbound/prometheus/usb lines ---"
-            grep -E 'vnstat|samba|unbound|prometheus|dnsmasq|ipheth|usbmuxd|imobile|cdc-ether|rndis|cdc-ncm|ALL_KMODS' .config || true
+            echo "--- vnstat/samba/unbound/prometheus/nft/usb lines ---"
+            grep -E 'vnstat|samba|unbound|prometheus|dnsmasq|nft-bridge|ipheth|usbmuxd|imobile|cdc-ether|rndis|cdc-ncm|ALL_KMODS' .config || true
             exit 1
           fi
 

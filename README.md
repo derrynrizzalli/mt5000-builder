@@ -20,7 +20,8 @@ GL-MT5000 (Brume 3)" -> Run workflow.
 
 - LuCI web UI, unbound (recursive DNS, with cache persisted across
   reboots/power loss), Prometheus node exporter + unbound stats exporter,
-  vnstat2, full firewall/NAT stack, cron.
+  vnstat2, full firewall/NAT stack including `kmod-nft-bridge` (NAT66 on
+  the LAN bridge), cron.
 - **Network boot (PXE) support**: dnsmasq-full (DHCP + TFTP server), USB3/
   USB-storage drivers, ext4/vfat/exFAT filesystem support + mkfs/fsck tools,
   and an NFS server (for diskless-client root filesystems). TFTP is enabled
